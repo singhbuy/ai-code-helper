@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#1E1B4B"/>
+    </linearGradient>
+  </defs>
+  <!-- Tile -->
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <!-- Code brackets -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M88 76 L40 128 L88 180"/>
+    <path d="M168 76 L216 128 L168 180"/>
+  </g>
+  <!-- AI spark -->
+  <path d="M128 92 C131.5 117 139 124.5 164 128 C139 131.5 131.5 139 128 164 C124.5 139 117 131.5 92 128 C117 124.5 124.5 117 128 92 Z" fill="#FBBF24"/>
+  <path d="M190 40 C191.5 50 194 52.5 204 54 C194 55.5 191.5 58 190 68 C188.5 58 186 55.5 176 54 C186 52.5 188.5 50 190 40 Z" fill="#FDE68A"/>
+</svg>

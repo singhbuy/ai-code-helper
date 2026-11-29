@@ -1,0 +1,14 @@
+src/**
+tsconfig.json
+.vscode/**
+**/*.map
+docs/**
+node_modules/**
+*.vsix
+samples/**
+test/**
+out-test/**
+tsconfig.test.json
+.vscode-test/**
+images/icon.svg
+scripts/**
