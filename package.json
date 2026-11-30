@@ -5,6 +5,14 @@
   "version": "0.1.0",
   "publisher": "yogendrabundela",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/singhbuy/ai-code-helper.git"
+  },
+  "homepage": "https://github.com/singhbuy/ai-code-helper#readme",
+  "bugs": {
+    "url": "https://github.com/singhbuy/ai-code-helper/issues"
+  },
   "engines": {
     "vscode": "^1.90.0"
   },
@@ -204,7 +212,7 @@
     "compile": "npm run typecheck && esbuild src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --target=node20 --sourcemap",
     "watch": "esbuild src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --target=node20 --sourcemap --watch",
     "vscode:prepublish": "npm run typecheck && esbuild src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --target=node20 --minify",
-    "package": "vsce package --no-dependencies --allow-missing-repository",
+    "package": "vsce package --no-dependencies",
     "pretest": "npm run compile && tsc -p tsconfig.test.json",
     "test": "node out-test/test/runTest.js",
     "icon": "node scripts/render-icon.mjs"

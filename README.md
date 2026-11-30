@@ -44,4 +44,4 @@ Package it with `npx vsce package`, then install the resulting `.vsix` file.
 | `aiCodeHelper.maxFileSize` | `200000` |
 | `aiCodeHelper.languages` | `[]` (all) |
 
-Design docs: `docs/VISION.md` and `docs/REQUIREMENTS.md`.
+Design docs: [docs/VISION.md](docs/VISION.md) and [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md).
