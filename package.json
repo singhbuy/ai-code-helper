@@ -3,7 +3,7 @@
   "displayName": "AI Code Helper",
   "description": "Comment, format and lint your code with AI: Claude, a VS Code built-in model, or a local Ollama model.",
   "version": "0.1.0",
-  "publisher": "yogendrabundela",
+  "publisher": "YogendraBundela",
   "license": "MIT",
   "repository": {
     "type": "git",
