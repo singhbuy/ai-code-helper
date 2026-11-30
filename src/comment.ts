@@ -43,7 +43,7 @@ export async function commentCode(editor: vscode.TextEditor, ai: AiClient): Prom
   const style = config().get<keyof typeof STYLES>("commentStyle", "concise");
   const scope = sel.isEmpty ? "file" : "selection";
 
-  await withProgress(`AI Code Helper: commenting ${scope}…`, async (token) => {
+  await withProgress(`CodeTidy AI: commenting ${scope}…`, async (token) => {
     checkSize(text);
     const result = await ai.structured(systemPrompt(doc.languageId, style), text, CodeResult, token);
     if (token.isCancellationRequested) {

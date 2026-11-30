@@ -33,7 +33,7 @@ function fakeReply(system: string, user: string): unknown {
 }
 
 async function cfg(key: string, value: unknown) {
-  await vscode.workspace.getConfiguration("aiCodeHelper").update(key, value, vscode.ConfigurationTarget.Global);
+  await vscode.workspace.getConfiguration("codetidy").update(key, value, vscode.ConfigurationTarget.Global);
 }
 
 async function open(name: string): Promise<vscode.TextEditor> {
@@ -45,7 +45,7 @@ async function open(name: string): Promise<vscode.TextEditor> {
 function aiDiagnostics(uri: vscode.Uri) {
   return vscode.languages
     .getDiagnostics(uri)
-    .filter((d) => d.source === "AI Code Helper")
+    .filter((d) => d.source === "CodeTidy AI")
     .sort((a, b) => a.range.start.line - b.range.start.line);
 }
 
@@ -60,7 +60,7 @@ async function until(check: () => boolean, ms = 5000) {
 suite();
 
 function suite() {
-  describe("AI Code Helper", () => {
+  describe("CodeTidy AI", () => {
     before(async () => {
       server = http
         .createServer((req, res) => {
@@ -86,13 +86,13 @@ function suite() {
     it("registers every command", async () => {
       const all = await vscode.commands.getCommands(true);
       for (const c of ["setApiKey", "selectProvider", "commentCode", "lintFile", "fixAll", "formatFile", "clearDiagnostics"]) {
-        assert.ok(all.includes(`aiCodeHelper.${c}`), `missing aiCodeHelper.${c}`);
+        assert.ok(all.includes(`codetidy.${c}`), `missing codetidy.${c}`);
       }
     });
 
     it("lint puts findings in the Problems panel on the right line", async () => {
       const editor = await open("buggy.ts");
-      await vscode.commands.executeCommand("aiCodeHelper.lintFile");
+      await vscode.commands.executeCommand("codetidy.lintFile");
       const diags = aiDiagnostics(editor.document.uri);
       assert.strictEqual(calls.length, 1);
       assert.strictEqual(diags.length, 2);
@@ -128,7 +128,7 @@ function suite() {
 
     it("lightbulb offers an AI fix all action", async () => {
       const editor = await open("buggy.ts");
-      await vscode.commands.executeCommand("aiCodeHelper.lintFile");
+      await vscode.commands.executeCommand("codetidy.lintFile");
       const actions = await vscode.commands.executeCommand<vscode.CodeAction[]>(
         "vscode.executeCodeActionProvider",
         editor.document.uri,
@@ -142,7 +142,7 @@ function suite() {
       try {
         const editor = await open("buggy.ts");
         const original = editor.document.getText();
-        await vscode.commands.executeCommand("aiCodeHelper.lintFile");
+        await vscode.commands.executeCommand("codetidy.lintFile");
         assert.strictEqual(editor.document.lineAt(BUGGY_LINE - 1).text, FIX);
         assert.strictEqual(editor.document.lineAt(AVG_LINE - 1).text, AVG_FIX);
         assert.strictEqual(aiDiagnostics(editor.document.uri).length, 0);
@@ -176,14 +176,14 @@ function suite() {
     });
 
     it("clear command removes all findings", async () => {
-      await vscode.commands.executeCommand("aiCodeHelper.clearDiagnostics");
+      await vscode.commands.executeCommand("codetidy.clearDiagnostics");
       assert.strictEqual(aiDiagnostics(vscode.window.activeTextEditor!.document.uri).length, 0);
     });
 
     it("comments the whole file as one undoable edit", async () => {
       const editor = await open("uncommented.py");
       const original = editor.document.getText();
-      await vscode.commands.executeCommand("aiCodeHelper.commentCode");
+      await vscode.commands.executeCommand("codetidy.commentCode");
       assert.ok(editor.document.getText().startsWith("# Added by the AI\n"));
       assert.ok(calls[0].system.includes("Change ONLY comments"));
       await vscode.commands.executeCommand("undo");
@@ -193,7 +193,7 @@ function suite() {
     it("comments only the selected lines", async () => {
       const editor = await open("uncommented.py");
       editor.selection = new vscode.Selection(4, 2, 5, 3); // inside `def chunk`
-      await vscode.commands.executeCommand("aiCodeHelper.commentCode");
+      await vscode.commands.executeCommand("codetidy.commentCode");
       assert.strictEqual(editor.document.lineAt(4).text, "# Added by the AI");
       assert.ok(editor.document.lineAt(0).text.startsWith("# Sample"), "lines outside the selection must not change");
       await vscode.commands.executeCommand("undo");
@@ -202,7 +202,7 @@ function suite() {
     it("safety check blocks a comment result that changes code", async () => {
       const editor = await open("sneaky.py");
       const original = editor.document.getText();
-      await vscode.commands.executeCommand("aiCodeHelper.commentCode");
+      await vscode.commands.executeCommand("codetidy.commentCode");
       assert.strictEqual(calls.length, 1);
       assert.strictEqual(editor.document.getText(), original, "nothing may be applied when code changed");
     });
@@ -211,7 +211,7 @@ function suite() {
       await cfg("verifyChanges", false);
       try {
         const editor = await open("sneaky.py");
-        await vscode.commands.executeCommand("aiCodeHelper.commentCode");
+        await vscode.commands.executeCommand("codetidy.commentCode");
         assert.ok(editor.document.getText().includes("return 2"));
         await vscode.commands.executeCommand("undo");
       } finally {
@@ -221,7 +221,7 @@ function suite() {
 
     it("format uses the built-in JSON formatter without calling the AI", async () => {
       const editor = await open("messy.json");
-      await vscode.commands.executeCommand("aiCodeHelper.formatFile");
+      await vscode.commands.executeCommand("codetidy.formatFile");
       await until(() => editor.document.getText().includes("\n    \"b\""));
       assert.strictEqual(calls.length, 0);
       assert.ok(editor.document.getText().includes('"a": 1'), editor.document.getText());
@@ -231,7 +231,7 @@ function suite() {
       await cfg("ollamaUrl", "http://127.0.0.1:1");
       const editor = await open("uncommented.py");
       const original = editor.document.getText();
-      await vscode.commands.executeCommand("aiCodeHelper.commentCode");
+      await vscode.commands.executeCommand("codetidy.commentCode");
       assert.strictEqual(editor.document.getText(), original);
     });
   });

@@ -4,7 +4,7 @@ import { z } from "zod";
 import { AiClient } from "./ai";
 import { checkSize, config, log, reportError, withProgress } from "./util";
 
-const SOURCE = "AI Code Helper";
+const SOURCE = "CodeTidy AI";
 
 const LintResult = z.object({
   findings: z.array(
@@ -52,7 +52,7 @@ interface Entry {
 export class Linter implements vscode.CodeActionProvider {
   static readonly providedCodeActionKinds = [vscode.CodeActionKind.QuickFix];
 
-  private readonly collection = vscode.languages.createDiagnosticCollection("aiCodeHelper");
+  private readonly collection = vscode.languages.createDiagnosticCollection("codetidy");
   private readonly entries = new Map<string, Entry[]>();
   private readonly lastHash = new Map<string, string>();
   private readonly running = new Map<string, vscode.CancellationTokenSource>();
@@ -61,7 +61,7 @@ export class Linter implements vscode.CodeActionProvider {
 
   /** Manual command: always runs, with a cancellable notification, then offers or applies fixes. */
   async lintWithProgress(doc: vscode.TextDocument): Promise<void> {
-    const count = await withProgress("AI Code Helper: linting…", (token) => this.lint(doc, token));
+    const count = await withProgress("CodeTidy AI: linting…", (token) => this.lint(doc, token));
     if (count === undefined) {
       return;
     }
@@ -70,18 +70,18 @@ export class Linter implements vscode.CodeActionProvider {
     const mode = config().get<"ask" | "always" | "never">("fixOnLint", "ask");
 
     if (fixes === 0 || mode === "never") {
-      vscode.window.setStatusBarMessage(`AI Code Helper: ${count === 0 ? "no issues found" : summary}`, 5000);
+      vscode.window.setStatusBarMessage(`CodeTidy AI: ${count === 0 ? "no issues found" : summary}`, 5000);
       return;
     }
     if (mode === "always") {
       const applied = await this.fixAll(doc);
-      vscode.window.setStatusBarMessage(`AI Code Helper: ${summary}, ${applied} fixed (Cmd+Z to undo)`, 5000);
+      vscode.window.setStatusBarMessage(`CodeTidy AI: ${summary}, ${applied} fixed (Cmd+Z to undo)`, 5000);
       return;
     }
-    const choice = await vscode.window.showInformationMessage(`AI Code Helper: ${summary}.`, "Fix All", "Review");
+    const choice = await vscode.window.showInformationMessage(`CodeTidy AI: ${summary}.`, "Fix All", "Review");
     if (choice === "Fix All") {
       const applied = await this.fixAll(doc);
-      vscode.window.setStatusBarMessage(`AI Code Helper: ${applied} fixed (Cmd+Z to undo)`, 5000);
+      vscode.window.setStatusBarMessage(`CodeTidy AI: ${applied} fixed (Cmd+Z to undo)`, 5000);
     } else if (choice === "Review") {
       await vscode.commands.executeCommand("workbench.actions.view.problems");
     }

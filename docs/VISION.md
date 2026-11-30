@@ -1,4 +1,4 @@
-# AI Code Helper — Vision
+# CodeTidy AI — Vision
 
 Nov 29, 2026 · Yogendra · Living version: https://claude.ai/artifact/7npG8nSfJDQRB8YesLfiJN
 
@@ -15,7 +15,7 @@ Comments, consistent formatting and lint hygiene are the first things dropped un
 
 Every file a developer saves in VS Code is readable, consistently formatted and reviewed, without them leaving the editor or changing how they work.
 
-AI Code Helper is a VS Code extension that works like a reviewer sitting beside you. It writes clear comments on request, formats code with the tools you already use, and flags logic problems that rule-based linters miss. Results appear in the editor's own Problems panel, quick fixes and undo history, so the help feels native rather than bolted on.
+CodeTidy AI is a VS Code extension that works like a reviewer sitting beside you. It writes clear comments on request, formats code with the tools you already use, and flags logic problems that rule-based linters miss. Results appear in the editor's own Problems panel, quick fixes and undo history, so the help feels native rather than bolted on.
 
 ## Target users
 

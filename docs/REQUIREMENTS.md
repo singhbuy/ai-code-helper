@@ -1,4 +1,4 @@
-# AI Code Helper — Requirements
+# CodeTidy AI — Requirements
 
 Nov 29, 2026 · Yogendra · Living version: https://claude.ai/artifact/KdA7k4hd8dCH1jZNTn56Fd
 
@@ -26,7 +26,7 @@ v0.1 delivers three capabilities in VS Code 1.90 or later: AI commenting, AI lin
 | CM-6 | MUST | The `commentStyle` setting switches between concise and detailed. |
 | CM-7 | MUST | If the document changed while Claude was working, the edit is not applied and the user is told. |
 | CM-8 | SHOULD | Show a diff preview before applying (planned for v0.2). |
-| CM-9 | MUST | Reject the result if stripping comments and docstrings from the output does not match the input code; offer Show Diff and Apply Anyway. Same check for AI formatting, ignoring whitespace, semicolons, trailing commas and quote style. Setting `aiCodeHelper.verifyChanges`. Languages without a known comment syntax are not checked. |
+| CM-9 | MUST | Reject the result if stripping comments and docstrings from the output does not match the input code; offer Show Diff and Apply Anyway. Same check for AI formatting, ignoring whitespace, semicolons, trailing commas and quote style. Setting `codetidy.verifyChanges`. Languages without a known comment syntax are not checked. |
 
 ## Functional requirements: AI linting and quick fixes
 
@@ -34,7 +34,7 @@ v0.1 delivers three capabilities in VS Code 1.90 or later: AI commenting, AI lin
 | --- | --- | --- |
 | LN-1 | MUST | The lint command sends the file to Claude and receives findings as structured JSON validated against a schema. |
 | LN-2 | MUST | Each finding has a line range, severity (error, warning, info, hint), category, message and optional fix. |
-| LN-3 | MUST | Findings appear in the Problems panel and as squiggles, with source `AI Code Helper`. |
+| LN-3 | MUST | Findings appear in the Problems panel and as squiggles, with source `CodeTidy AI`. |
 | LN-4 | MUST | A finding with a fix offers a quick fix that replaces the flagged lines with the suggested code. |
 | LN-5 | MUST | Categories cover bugs, security, performance, error handling, readability and best practice. |
 | LN-6 | MUST | Style issues that a formatter fixes are not reported. |
@@ -73,19 +73,19 @@ v0.1 delivers three capabilities in VS Code 1.90 or later: AI commenting, AI lin
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| `aiCodeHelper.provider` | `claude` | `claude`, `vscode` (Language Model API) or `ollama` (local) |
-| `aiCodeHelper.claudeModel` | `claude-opus-5-5` | Claude model ID |
-| `aiCodeHelper.vscodeModel` | empty | Model family for the `vscode` provider |
-| `aiCodeHelper.ollamaModel` | `qwen2.5-coder:7b` | Model for the `ollama` provider |
-| `aiCodeHelper.ollamaUrl` | `http://localhost:11434` | Ollama server URL |
-| `aiCodeHelper.effort` | `medium` | Thinking depth: low to max |
-| `aiCodeHelper.commentStyle` | `concise` | Concise or detailed comments |
-| `aiCodeHelper.verifyChanges` | `true` | Block AI comment/format results that change code |
-| `aiCodeHelper.lintOnSave` | `false` | Lint on every save |
-| `aiCodeHelper.formatOnSave` | `false` | Native format before save |
-| `aiCodeHelper.aiFormatFallback` | `true` | Claude formats when no formatter exists |
-| `aiCodeHelper.maxFileSize` | `200000` | Character limit per file |
-| `aiCodeHelper.languages` | `[]` (all) | Languages for on-save runs |
+| `codetidy.provider` | `claude` | `claude`, `vscode` (Language Model API) or `ollama` (local) |
+| `codetidy.claudeModel` | `claude-opus-5-5` | Claude model ID |
+| `codetidy.vscodeModel` | empty | Model family for the `vscode` provider |
+| `codetidy.ollamaModel` | `qwen2.5-coder:7b` | Model for the `ollama` provider |
+| `codetidy.ollamaUrl` | `http://localhost:11434` | Ollama server URL |
+| `codetidy.effort` | `medium` | Thinking depth: low to max |
+| `codetidy.commentStyle` | `concise` | Concise or detailed comments |
+| `codetidy.verifyChanges` | `true` | Block AI comment/format results that change code |
+| `codetidy.lintOnSave` | `false` | Lint on every save |
+| `codetidy.formatOnSave` | `false` | Native format before save |
+| `codetidy.aiFormatFallback` | `true` | Claude formats when no formatter exists |
+| `codetidy.maxFileSize` | `200000` | Character limit per file |
+| `codetidy.languages` | `[]` (all) | Languages for on-save runs |
 
 ## Non-functional requirements
 
