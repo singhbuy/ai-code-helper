@@ -5,7 +5,7 @@ All notable changes to CodeTidy AI are listed here. The format follows [Keep a C
 ## [0.1.1] - 2026-11-30
 
 ### Changed
-- README: screenshots of linting and Fix All, a Features section, and a Getting started guide for Marketplace users. No code changes.
+- README: screenshots of linting, Fix All, and Add Comments (before and after), a Features section, and a Getting started guide for Marketplace users. No code changes.
 
 ## [0.1.0] - 2026-11-29
 

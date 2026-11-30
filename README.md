@@ -13,6 +13,12 @@ A VS Code extension that uses AI to comment, format and lint your code, then fix
 
 ![After a lint, CodeTidy AI offers to apply every fix at once](images/fix-all.png)
 
+**Add Comments**, before and after:
+
+![Before: a Python file without docstrings while CodeTidy AI is commenting it](images/comments-before.png)
+
+![After: docstrings and an explanatory comment added, code unchanged](images/comments-after.png)
+
 ## Choosing an AI provider
 
 Run **CodeTidy AI: Select AI Provider**, or set `codetidy.provider`:

@@ -15,3 +15,5 @@ scripts/**
 .github/**
 images/lint.png
 images/fix-all.png
+images/comments-before.png
+images/comments-after.png
