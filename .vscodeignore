@@ -13,3 +13,5 @@ tsconfig.test.json
 images/icon.svg
 scripts/**
 .github/**
+images/lint.png
+images/fix-all.png
