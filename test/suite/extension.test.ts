@@ -51,6 +51,23 @@ function aiDiagnostics(uri: vscode.Uri) {
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/**
+ * Asks VS Code for code actions, retrying if it cancels the request. That
+ * happens when an earlier edit or undo is still being processed (seen on CI).
+ */
+async function codeActions(uri: vscode.Uri, range: vscode.Range): Promise<vscode.CodeAction[]> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await vscode.commands.executeCommand<vscode.CodeAction[]>("vscode.executeCodeActionProvider", uri, range);
+    } catch (err) {
+      if (attempt >= 5 || !(err instanceof Error) || !/cancel/i.test(err.message)) {
+        throw err;
+      }
+      await wait(200);
+    }
+  }
+}
+
 async function until(check: () => boolean, ms = 5000) {
   for (let t = 0; t < ms && !check(); t += 50) {
     await wait(50);
@@ -113,11 +130,7 @@ function suite() {
     it("quick fix replaces the flagged line", async () => {
       const editor = vscode.window.activeTextEditor!;
       const diag = aiDiagnostics(editor.document.uri)[0];
-      const actions = await vscode.commands.executeCommand<vscode.CodeAction[]>(
-        "vscode.executeCodeActionProvider",
-        editor.document.uri,
-        diag.range,
-      );
+      const actions = await codeActions(editor.document.uri, diag.range);
       const fix = actions.find((a) => a.title.startsWith("AI fix:"));
       assert.ok(fix?.edit, "no AI quick fix offered");
       await vscode.workspace.applyEdit(fix.edit);
@@ -129,11 +142,7 @@ function suite() {
     it("lightbulb offers an AI fix all action", async () => {
       const editor = await open("buggy.ts");
       await vscode.commands.executeCommand("codetidy.lintFile");
-      const actions = await vscode.commands.executeCommand<vscode.CodeAction[]>(
-        "vscode.executeCodeActionProvider",
-        editor.document.uri,
-        aiDiagnostics(editor.document.uri)[0].range,
-      );
+      const actions = await codeActions(editor.document.uri, aiDiagnostics(editor.document.uri)[0].range);
       assert.ok(actions.some((a) => a.title === "AI fix all (2)"), actions.map((a) => a.title).join(", "));
     });
 
