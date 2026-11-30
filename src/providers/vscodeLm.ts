@@ -10,7 +10,7 @@ export class VsCodeLmProvider implements AiProvider {
   readonly label = "VS Code built-in model";
 
   private async pickModel(): Promise<vscode.LanguageModelChat> {
-    const wanted = vscode.workspace.getConfiguration("aiCodeHelper").get<string>("vscodeModel", "").trim();
+    const wanted = vscode.workspace.getConfiguration("codetidy").get<string>("vscodeModel", "").trim();
     const models = await vscode.lm.selectChatModels();
     if (models.length === 0) {
       throw new UserFacingError(
@@ -23,7 +23,7 @@ export class VsCodeLmProvider implements AiProvider {
     const match = models.find((m) => m.id === wanted || m.family === wanted || m.name === wanted);
     if (!match) {
       const names = models.map((m) => m.family).join(", ");
-      throw new UserFacingError(`Model “${wanted}” not found. Available: ${names}. Fix aiCodeHelper.vscodeModel.`);
+      throw new UserFacingError(`Model “${wanted}” not found. Available: ${names}. Fix codetidy.vscodeModel.`);
     }
     return match;
   }
@@ -47,7 +47,7 @@ export class VsCodeLmProvider implements AiProvider {
       try {
         const response = await model.sendRequest(
           messages,
-          { justification: "AI Code Helper uses a language model to comment, lint and format your code." },
+          { justification: "CodeTidy AI uses a language model to comment, lint and format your code." },
           cancel,
         );
         let text = "";

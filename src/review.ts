@@ -2,7 +2,7 @@ import * as vscode from "vscode";
 import { CheckMode, sameCode } from "./codeCheck";
 import { applyIfUnchanged, config, log } from "./util";
 
-const SCHEME = "ai-code-helper";
+const SCHEME = "codetidy";
 const contents = new Map<string, string>();
 let counter = 0;
 
@@ -57,7 +57,7 @@ async function offerReview(
   mode: CheckMode,
 ): Promise<void> {
   let choice = await vscode.window.showWarningMessage(
-    `AI Code Helper: the AI ${WHAT[mode]}, so nothing was applied.`,
+    `CodeTidy AI: the AI ${WHAT[mode]}, so nothing was applied.`,
     "Show Diff",
     "Apply Anyway",
   );

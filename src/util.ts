@@ -2,14 +2,14 @@ import * as vscode from "vscode";
 import { UserFacingError } from "./providers/base";
 
 export function config() {
-  return vscode.workspace.getConfiguration("aiCodeHelper");
+  return vscode.workspace.getConfiguration("codetidy");
 }
 
 let channel: vscode.LogOutputChannel | undefined;
 
-/** The "AI Code Helper" panel under View → Output. */
+/** The "CodeTidy AI" panel under View → Output. */
 export function log(): vscode.LogOutputChannel {
-  return (channel ??= vscode.window.createOutputChannel("AI Code Helper", { log: true }));
+  return (channel ??= vscode.window.createOutputChannel("CodeTidy AI", { log: true }));
 }
 
 export function fullRange(doc: vscode.TextDocument): vscode.Range {
@@ -20,7 +20,7 @@ export function checkSize(text: string): void {
   const max = config().get<number>("maxFileSize", 200000);
   if (text.length > max) {
     throw new UserFacingError(
-      `File is ${text.length.toLocaleString()} characters; the limit is ${max.toLocaleString()} (aiCodeHelper.maxFileSize).`,
+      `File is ${text.length.toLocaleString()} characters; the limit is ${max.toLocaleString()} (codetidy.maxFileSize).`,
     );
   }
 }
@@ -54,7 +54,7 @@ export function reportError(err: unknown): void {
   const msg = err instanceof Error ? err.message : String(err);
   log().error(err instanceof Error ? (err.stack ?? msg) : msg);
   if (msg !== "Cancelled.") {
-    vscode.window.showErrorMessage(`AI Code Helper: ${msg}`);
+    vscode.window.showErrorMessage(`CodeTidy AI: ${msg}`);
   }
 }
 
@@ -66,7 +66,7 @@ export async function applyIfUnchanged(
   code: string,
 ): Promise<boolean> {
   if (doc.version !== version) {
-    vscode.window.showWarningMessage("AI Code Helper: the file changed while the AI was working, so nothing was applied.");
+    vscode.window.showWarningMessage("CodeTidy AI: the file changed while the AI was working, so nothing was applied.");
     return false;
   }
   const edit = new vscode.WorkspaceEdit();

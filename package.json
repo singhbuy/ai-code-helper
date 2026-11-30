@@ -1,6 +1,6 @@
 {
-  "name": "ai-code-helper",
-  "displayName": "AI Code Helper",
+  "name": "codetidy",
+  "displayName": "CodeTidy AI",
   "description": "Comment, format and lint your code with AI: Claude, a VS Code built-in model, or a local Ollama model.",
   "version": "0.1.0",
   "publisher": "YogendraBundela",
@@ -28,50 +28,50 @@
   "contributes": {
     "commands": [
       {
-        "command": "aiCodeHelper.setApiKey",
+        "command": "codetidy.setApiKey",
         "title": "Set Anthropic API Key",
-        "category": "AI Code Helper"
+        "category": "CodeTidy AI"
       },
       {
-        "command": "aiCodeHelper.selectProvider",
+        "command": "codetidy.selectProvider",
         "title": "Select AI Provider",
-        "category": "AI Code Helper"
+        "category": "CodeTidy AI"
       },
       {
-        "command": "aiCodeHelper.commentCode",
+        "command": "codetidy.commentCode",
         "title": "Add Comments (Selection or File)",
-        "category": "AI Code Helper"
+        "category": "CodeTidy AI"
       },
       {
-        "command": "aiCodeHelper.lintFile",
+        "command": "codetidy.lintFile",
         "title": "Lint Current File",
-        "category": "AI Code Helper"
+        "category": "CodeTidy AI"
       },
       {
-        "command": "aiCodeHelper.fixAll",
+        "command": "codetidy.fixAll",
         "title": "Fix All AI Findings",
-        "category": "AI Code Helper"
+        "category": "CodeTidy AI"
       },
       {
-        "command": "aiCodeHelper.formatFile",
+        "command": "codetidy.formatFile",
         "title": "Format Current File",
-        "category": "AI Code Helper"
+        "category": "CodeTidy AI"
       },
       {
-        "command": "aiCodeHelper.clearDiagnostics",
+        "command": "codetidy.clearDiagnostics",
         "title": "Clear AI Lint Results",
-        "category": "AI Code Helper"
+        "category": "CodeTidy AI"
       }
     ],
     "keybindings": [
       {
-        "command": "aiCodeHelper.commentCode",
+        "command": "codetidy.commentCode",
         "key": "ctrl+alt+c",
         "mac": "cmd+alt+c",
         "when": "editorTextFocus"
       },
       {
-        "command": "aiCodeHelper.lintFile",
+        "command": "codetidy.lintFile",
         "key": "ctrl+alt+shift+l",
         "mac": "cmd+alt+shift+l",
         "when": "editorTextFocus"
@@ -80,27 +80,27 @@
     "menus": {
       "editor/context": [
         {
-          "command": "aiCodeHelper.commentCode",
-          "group": "aiCodeHelper@1"
+          "command": "codetidy.commentCode",
+          "group": "codetidy@1"
         },
         {
-          "command": "aiCodeHelper.lintFile",
-          "group": "aiCodeHelper@2"
+          "command": "codetidy.lintFile",
+          "group": "codetidy@2"
         },
         {
-          "command": "aiCodeHelper.fixAll",
-          "group": "aiCodeHelper@2"
+          "command": "codetidy.fixAll",
+          "group": "codetidy@2"
         },
         {
-          "command": "aiCodeHelper.formatFile",
-          "group": "aiCodeHelper@3"
+          "command": "codetidy.formatFile",
+          "group": "codetidy@3"
         }
       ]
     },
     "configuration": {
-      "title": "AI Code Helper",
+      "title": "CodeTidy AI",
       "properties": {
-        "aiCodeHelper.provider": {
+        "codetidy.provider": {
           "type": "string",
           "enum": [
             "claude",
@@ -115,12 +115,12 @@
           ],
           "description": "Which AI backend to use."
         },
-        "aiCodeHelper.claudeModel": {
+        "codetidy.claudeModel": {
           "type": "string",
           "default": "claude-opus-5-5",
           "description": "Claude model ID (provider: claude)."
         },
-        "aiCodeHelper.effort": {
+        "codetidy.effort": {
           "type": "string",
           "enum": [
             "low",
@@ -132,22 +132,22 @@
           "default": "medium",
           "description": "How hard Claude thinks (provider: claude). Higher is slower and costs more."
         },
-        "aiCodeHelper.vscodeModel": {
+        "codetidy.vscodeModel": {
           "type": "string",
           "default": "",
           "description": "Model family or ID to use from VS Code’s Language Model API, e.g. gpt-4o (provider: vscode). Empty = first available."
         },
-        "aiCodeHelper.ollamaModel": {
+        "codetidy.ollamaModel": {
           "type": "string",
           "default": "qwen2.5-coder:7b",
           "description": "Ollama model name (provider: ollama). Install with: ollama pull <name>."
         },
-        "aiCodeHelper.ollamaUrl": {
+        "codetidy.ollamaUrl": {
           "type": "string",
           "default": "http://localhost:11434",
           "description": "Ollama server URL (provider: ollama)."
         },
-        "aiCodeHelper.commentStyle": {
+        "codetidy.commentStyle": {
           "type": "string",
           "enum": [
             "concise",
@@ -156,17 +156,17 @@
           "default": "concise",
           "description": "concise: doc comments on functions/classes plus notes on non-obvious logic. detailed: also explain each significant block."
         },
-        "aiCodeHelper.verifyChanges": {
+        "codetidy.verifyChanges": {
           "type": "boolean",
           "default": true,
           "description": "Before applying AI comments or AI formatting, check that no code changed (comments and docstrings ignored when commenting; whitespace, semicolons, trailing commas and quote style ignored when formatting). If code changed, nothing is applied until you review the diff and choose Apply Anyway. Unsupported languages are not checked."
         },
-        "aiCodeHelper.lintOnSave": {
+        "codetidy.lintOnSave": {
           "type": "boolean",
           "default": false,
           "description": "Run the AI lint every time a file is saved (unchanged files are not re-sent)."
         },
-        "aiCodeHelper.fixOnLint": {
+        "codetidy.fixOnLint": {
           "type": "string",
           "enum": [
             "ask",
@@ -181,22 +181,22 @@
           ],
           "description": "What to do with fixes after running Lint Current File. Lint on save never applies fixes."
         },
-        "aiCodeHelper.formatOnSave": {
+        "codetidy.formatOnSave": {
           "type": "boolean",
           "default": false,
           "description": "Format with your installed formatter before each save."
         },
-        "aiCodeHelper.aiFormatFallback": {
+        "codetidy.aiFormatFallback": {
           "type": "boolean",
           "default": true,
           "description": "When no formatter is installed for a language, let Claude format the file (manual command only, never on save)."
         },
-        "aiCodeHelper.maxFileSize": {
+        "codetidy.maxFileSize": {
           "type": "number",
           "default": 200000,
           "description": "Files larger than this many characters are skipped."
         },
-        "aiCodeHelper.languages": {
+        "codetidy.languages": {
           "type": "array",
           "items": {
             "type": "string"

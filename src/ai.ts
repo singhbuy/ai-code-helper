@@ -7,7 +7,7 @@ import { VsCodeLmProvider } from "./providers/vscodeLm";
 
 export type ProviderId = "claude" | "vscode" | "ollama";
 
-/** Routes each request to the provider chosen in `aiCodeHelper.provider`. */
+/** Routes each request to the provider chosen in `codetidy.provider`. */
 export class AiClient implements AiProvider {
   readonly claude: ClaudeProvider;
   private readonly providers: Record<ProviderId, AiProvider>;
@@ -22,7 +22,7 @@ export class AiClient implements AiProvider {
   }
 
   private get current(): AiProvider {
-    const id = vscode.workspace.getConfiguration("aiCodeHelper").get<ProviderId>("provider", "claude");
+    const id = vscode.workspace.getConfiguration("codetidy").get<ProviderId>("provider", "claude");
     return this.providers[id] ?? this.claude;
   }
 
@@ -45,12 +45,12 @@ export class AiClient implements AiProvider {
       { id: "vscode", label: "VS Code built-in", description: "Uses an installed chat extension such as GitHub Copilot" },
       { id: "ollama", label: "Ollama (local)", description: "Free and private; needs Ollama running" },
     ];
-    const pick = await vscode.window.showQuickPick(items, { title: "AI Code Helper: choose AI provider" });
+    const pick = await vscode.window.showQuickPick(items, { title: "CodeTidy AI: choose AI provider" });
     if (pick) {
       await vscode.workspace
-        .getConfiguration("aiCodeHelper")
+        .getConfiguration("codetidy")
         .update("provider", pick.id, vscode.ConfigurationTarget.Global);
-      vscode.window.showInformationMessage(`AI Code Helper: now using ${pick.label}.`);
+      vscode.window.showInformationMessage(`CodeTidy AI: now using ${pick.label}.`);
     }
   }
 }

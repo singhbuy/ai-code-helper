@@ -17,7 +17,7 @@ export class OllamaProvider implements AiProvider {
     schema: T,
     token?: vscode.CancellationToken,
   ): Promise<z.infer<T>> {
-    const cfg = vscode.workspace.getConfiguration("aiCodeHelper");
+    const cfg = vscode.workspace.getConfiguration("codetidy");
     const baseUrl = cfg.get<string>("ollamaUrl", "http://localhost:11434").replace(/\/+$/, "");
     const model = cfg.get<string>("ollamaModel", "qwen2.5-coder:7b");
 

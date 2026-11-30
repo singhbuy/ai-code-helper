@@ -29,11 +29,11 @@ export async function formatFile(editor: vscode.TextEditor, ai: AiClient): Promi
     const we = new vscode.WorkspaceEdit();
     we.set(doc.uri, edits);
     await vscode.workspace.applyEdit(we);
-    vscode.window.setStatusBarMessage("AI Code Helper: formatted with your installed formatter", 3000);
+    vscode.window.setStatusBarMessage("CodeTidy AI: formatted with your installed formatter", 3000);
     return;
   }
   if (!config().get<boolean>("aiFormatFallback", true)) {
-    vscode.window.showInformationMessage("AI Code Helper: no formatter changes for this file.");
+    vscode.window.showInformationMessage("CodeTidy AI: no formatter changes for this file.");
     return;
   }
 
@@ -58,7 +58,7 @@ export async function formatFile(editor: vscode.TextEditor, ai: AiClient): Promi
   const range = fullRange(doc);
   const text = doc.getText();
 
-  await withProgress(`AI Code Helper: formatting with ${ai.label}…`, async (token) => {
+  await withProgress(`CodeTidy AI: formatting with ${ai.label}…`, async (token) => {
     checkSize(text);
     const result = await ai.structured(system, text, CodeResult, token);
     if (!token.isCancellationRequested) {

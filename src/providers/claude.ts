@@ -5,7 +5,7 @@ import { z } from "zod";
 import { log } from "../util";
 import { AiProvider, UserFacingError } from "./base";
 
-const SECRET_KEY = "aiCodeHelper.anthropicApiKey";
+const SECRET_KEY = "codetidy.anthropicApiKey";
 
 type Effort = "low" | "medium" | "high" | "xhigh" | "max";
 
@@ -32,7 +32,7 @@ export class ClaudeProvider implements AiProvider {
       return false;
     }
     await this.secrets.store(SECRET_KEY, key.trim());
-    vscode.window.showInformationMessage("AI Code Helper: API key saved.");
+    vscode.window.showInformationMessage("CodeTidy AI: API key saved.");
     return true;
   }
 
@@ -42,7 +42,7 @@ export class ClaudeProvider implements AiProvider {
       key = await this.secrets.get(SECRET_KEY);
     }
     if (!key) {
-      throw new UserFacingError("No Anthropic API key. Run “AI Code Helper: Set Anthropic API Key”, or switch provider.");
+      throw new UserFacingError("No Anthropic API key. Run “CodeTidy AI: Set Anthropic API Key”, or switch provider.");
     }
     if (!this.client || this.clientKey !== key) {
       this.client = new Anthropic({ apiKey: key });
@@ -58,7 +58,7 @@ export class ClaudeProvider implements AiProvider {
     schema: T,
     token?: vscode.CancellationToken,
   ): Promise<z.infer<T>> {
-    const cfg = vscode.workspace.getConfiguration("aiCodeHelper");
+    const cfg = vscode.workspace.getConfiguration("codetidy");
     const client = await this.getClient();
     const controller = new AbortController();
     const sub = token?.onCancellationRequested(() => controller.abort());
@@ -111,7 +111,7 @@ function toUserFacing(err: unknown): Error {
     return new UserFacingError("Cancelled.");
   }
   if (err instanceof Anthropic.AuthenticationError) {
-    return new UserFacingError("Invalid Anthropic API key. Run “AI Code Helper: Set Anthropic API Key”.");
+    return new UserFacingError("Invalid Anthropic API key. Run “CodeTidy AI: Set Anthropic API Key”.");
   }
   if (err instanceof Anthropic.RateLimitError) {
     return new UserFacingError("Rate limited by the Anthropic API. Try again in a moment.");

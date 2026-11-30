@@ -14,7 +14,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const withEditor = (fn: (editor: vscode.TextEditor) => unknown) => () => {
     const editor = vscode.window.activeTextEditor;
     if (!editor) {
-      vscode.window.showWarningMessage("AI Code Helper: open a file first.");
+      vscode.window.showWarningMessage("CodeTidy AI: open a file first.");
       return;
     }
     return fn(editor);
@@ -22,13 +22,13 @@ export function activate(context: vscode.ExtensionContext): void {
 
   context.subscriptions.push(
     linter,
-    vscode.commands.registerCommand("aiCodeHelper.setApiKey", () => ai.claude.setApiKey()),
-    vscode.commands.registerCommand("aiCodeHelper.commentCode", withEditor((e) => commentCode(e, ai))),
-    vscode.commands.registerCommand("aiCodeHelper.lintFile", withEditor((e) => linter.lintWithProgress(e.document))),
-    vscode.commands.registerCommand("aiCodeHelper.formatFile", withEditor((e) => formatFile(e, ai))),
-    vscode.commands.registerCommand("aiCodeHelper.fixAll", withEditor((e) => linter.fixAll(e.document))),
-    vscode.commands.registerCommand("aiCodeHelper.clearDiagnostics", () => linter.clearAll()),
-    vscode.commands.registerCommand("aiCodeHelper.selectProvider", () => ai.pickProvider()),
+    vscode.commands.registerCommand("codetidy.setApiKey", () => ai.claude.setApiKey()),
+    vscode.commands.registerCommand("codetidy.commentCode", withEditor((e) => commentCode(e, ai))),
+    vscode.commands.registerCommand("codetidy.lintFile", withEditor((e) => linter.lintWithProgress(e.document))),
+    vscode.commands.registerCommand("codetidy.formatFile", withEditor((e) => formatFile(e, ai))),
+    vscode.commands.registerCommand("codetidy.fixAll", withEditor((e) => linter.fixAll(e.document))),
+    vscode.commands.registerCommand("codetidy.clearDiagnostics", () => linter.clearAll()),
+    vscode.commands.registerCommand("codetidy.selectProvider", () => ai.pickProvider()),
 
     vscode.languages.registerCodeActionsProvider({ scheme: "file" }, linter, {
       providedCodeActionKinds: Linter.providedCodeActionKinds,
