@@ -12,3 +12,4 @@ tsconfig.test.json
 .vscode-test/**
 images/icon.svg
 scripts/**
+.github/**

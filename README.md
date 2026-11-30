@@ -25,6 +25,17 @@ Run **AI Code Helper: Select AI Provider**, or set `aiCodeHelper.provider`:
 
 Package it with `npx vsce package`, then install the resulting `.vsix` file.
 
+## Privacy
+
+- **What is sent:** the selected code or the current file, and its language and relative file path. Nothing else from your workspace is sent.
+- **When:** only when you run a command, or on save if you turn on `lintOnSave` (and `formatOnSave` with no AI involved). Nothing runs at startup.
+- **Where it goes:**
+  - `claude`: the Anthropic API, under [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy).
+  - `vscode`: whichever provider backs the VS Code model you use, such as GitHub Copilot.
+  - `ollama`: your own machine, so code never leaves it.
+- **Your API key** is kept in VS Code's encrypted secret storage, never in settings files or logs.
+- **No telemetry:** the extension collects no usage data of its own.
+
 ## Settings
 
 | Setting | Default |
