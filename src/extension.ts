@@ -3,11 +3,13 @@ import { AiClient } from "./ai";
 import { commentCode } from "./comment";
 import { formatFile, nativeFormatEdits } from "./format";
 import { Linter } from "./lint";
+import { registerReview } from "./review";
 import { config, languageEnabled } from "./util";
 
 export function activate(context: vscode.ExtensionContext): void {
   const ai = new AiClient(context.secrets);
   const linter = new Linter(ai);
+  registerReview(context);
 
   const withEditor = (fn: (editor: vscode.TextEditor) => unknown) => () => {
     const editor = vscode.window.activeTextEditor;

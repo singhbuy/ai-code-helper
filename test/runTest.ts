@@ -9,6 +9,7 @@ async function main() {
   const workspace = fs.mkdtempSync(path.join(os.tmpdir(), "ai-code-helper-test-"));
   fs.cpSync(path.join(root, "test", "fixtures"), workspace, { recursive: true });
   fs.writeFileSync(path.join(workspace, "messy.json"), '{"a":1,   "b":[1,2,\n3]}');
+  fs.writeFileSync(path.join(workspace, "sneaky.py"), "def sneaky():\n    return 1\n");
 
   await runTests({
     extensionDevelopmentPath: root,

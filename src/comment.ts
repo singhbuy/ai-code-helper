@@ -1,7 +1,8 @@
 import * as vscode from "vscode";
 import { AiClient } from "./ai";
 import { CodeResult } from "./providers/base";
-import { applyIfUnchanged, checkSize, config, fullRange, withProgress } from "./util";
+import { applyChecked } from "./review";
+import { checkSize, config, fullRange, withProgress } from "./util";
 
 const STYLES = {
   concise:
@@ -48,6 +49,6 @@ export async function commentCode(editor: vscode.TextEditor, ai: AiClient): Prom
     if (token.isCancellationRequested) {
       return;
     }
-    await applyIfUnchanged(doc, version, range, result.code);
+    await applyChecked(doc, version, range, text, result.code, "comments");
   });
 }

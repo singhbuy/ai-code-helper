@@ -148,6 +148,11 @@
           "default": "concise",
           "description": "concise: doc comments on functions/classes plus notes on non-obvious logic. detailed: also explain each significant block."
         },
+        "aiCodeHelper.verifyChanges": {
+          "type": "boolean",
+          "default": true,
+          "description": "Before applying AI comments or AI formatting, check that no code changed (comments and docstrings ignored when commenting; whitespace, semicolons, trailing commas and quote style ignored when formatting). If code changed, nothing is applied until you review the diff and choose Apply Anyway. Unsupported languages are not checked."
+        },
         "aiCodeHelper.lintOnSave": {
           "type": "boolean",
           "default": false,

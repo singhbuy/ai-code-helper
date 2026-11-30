@@ -1,7 +1,8 @@
 import * as vscode from "vscode";
 import { AiClient } from "./ai";
 import { CodeResult } from "./providers/base";
-import { applyIfUnchanged, checkSize, config, fullRange, withProgress } from "./util";
+import { applyChecked } from "./review";
+import { checkSize, config, fullRange, withProgress } from "./util";
 
 function formattingOptions(doc: vscode.TextDocument): vscode.FormattingOptions {
   const editor = vscode.window.visibleTextEditors.find((e) => e.document === doc);
@@ -61,7 +62,7 @@ export async function formatFile(editor: vscode.TextEditor, ai: AiClient): Promi
     checkSize(text);
     const result = await ai.structured(system, text, CodeResult, token);
     if (!token.isCancellationRequested) {
-      await applyIfUnchanged(doc, version, range, result.code);
+      await applyChecked(doc, version, range, text, result.code, "whitespace");
     }
   });
 }

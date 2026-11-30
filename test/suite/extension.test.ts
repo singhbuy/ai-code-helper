@@ -25,6 +25,10 @@ function fakeReply(system: string, user: string): unknown {
       ],
     };
   }
+  if (user.includes("def sneaky")) {
+    // A "comment" result that also changes code: the safety check must catch it.
+    return { code: `# Added by the AI\n${user.replace("return 1", "return 2")}` };
+  }
   return { code: `# Added by the AI\n${user}` };
 }
 
@@ -193,6 +197,26 @@ function suite() {
       assert.strictEqual(editor.document.lineAt(4).text, "# Added by the AI");
       assert.ok(editor.document.lineAt(0).text.startsWith("# Sample"), "lines outside the selection must not change");
       await vscode.commands.executeCommand("undo");
+    });
+
+    it("safety check blocks a comment result that changes code", async () => {
+      const editor = await open("sneaky.py");
+      const original = editor.document.getText();
+      await vscode.commands.executeCommand("aiCodeHelper.commentCode");
+      assert.strictEqual(calls.length, 1);
+      assert.strictEqual(editor.document.getText(), original, "nothing may be applied when code changed");
+    });
+
+    it("with verifyChanges off, the same result is applied", async () => {
+      await cfg("verifyChanges", false);
+      try {
+        const editor = await open("sneaky.py");
+        await vscode.commands.executeCommand("aiCodeHelper.commentCode");
+        assert.ok(editor.document.getText().includes("return 2"));
+        await vscode.commands.executeCommand("undo");
+      } finally {
+        await cfg("verifyChanges", true);
+      }
     });
 
     it("format uses the built-in JSON formatter without calling the AI", async () => {

@@ -26,7 +26,7 @@ v0.1 delivers three capabilities in VS Code 1.90 or later: AI commenting, AI lin
 | CM-6 | MUST | The `commentStyle` setting switches between concise and detailed. |
 | CM-7 | MUST | If the document changed while Claude was working, the edit is not applied and the user is told. |
 | CM-8 | SHOULD | Show a diff preview before applying (planned for v0.2). |
-| CM-9 | SHOULD | Reject the result if stripping comments from the output does not match the input code (planned for v0.2). |
+| CM-9 | MUST | Reject the result if stripping comments and docstrings from the output does not match the input code; offer Show Diff and Apply Anyway. Same check for AI formatting, ignoring whitespace, semicolons, trailing commas and quote style. Setting `aiCodeHelper.verifyChanges`. Languages without a known comment syntax are not checked. |
 
 ## Functional requirements: AI linting and quick fixes
 
@@ -80,6 +80,7 @@ v0.1 delivers three capabilities in VS Code 1.90 or later: AI commenting, AI lin
 | `aiCodeHelper.ollamaUrl` | `http://localhost:11434` | Ollama server URL |
 | `aiCodeHelper.effort` | `medium` | Thinking depth: low to max |
 | `aiCodeHelper.commentStyle` | `concise` | Concise or detailed comments |
+| `aiCodeHelper.verifyChanges` | `true` | Block AI comment/format results that change code |
 | `aiCodeHelper.lintOnSave` | `false` | Lint on every save |
 | `aiCodeHelper.formatOnSave` | `false` | Native format before save |
 | `aiCodeHelper.aiFormatFallback` | `true` | Claude formats when no formatter exists |
@@ -143,7 +144,7 @@ v0.1 is accepted when every check below passes in the Extension Development Host
 
 | Item | Type | Mitigation or decision needed |
 | --- | --- | --- |
-| Claude changes code during a comment run | Risk | Prompt forbids it; v0.2 adds a strip-and-compare check and diff preview |
+| Claude changes code during a comment run | Risk | Prompt forbids it, and the CM-9 safety check blocks any result whose code differs, with a diff to review |
 | Cost of lint on save in large projects | Risk | Hash cache, size limit, language filter, `effort` setting; consider a cheaper model option |
 | Lint line numbers drift after edits | Risk | Code is sent with line numbers; diagnostics move with edits |
 | Company policy on sending code to an external API | Risk | Document data flow; on-save off by default |
