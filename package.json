@@ -7,11 +7,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/singhbuy/ai-code-helper.git"
+    "url": "https://github.com/singhbuy/codetidy.git"
   },
-  "homepage": "https://github.com/singhbuy/ai-code-helper#readme",
+  "homepage": "https://github.com/singhbuy/codetidy#readme",
   "bugs": {
-    "url": "https://github.com/singhbuy/ai-code-helper/issues"
+    "url": "https://github.com/singhbuy/codetidy/issues"
   },
   "engines": {
     "vscode": "^1.90.0"
