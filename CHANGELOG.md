@@ -2,6 +2,11 @@
 
 All notable changes to CodeTidy AI are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-11-30
+
+### Changed
+- README: screenshots of linting, Fix All, and Add Comments (before and after), a Features section, and a Getting started guide for Marketplace users. No code changes.
+
 ## [0.1.0] - 2026-11-29
 
 First release.
